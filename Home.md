@@ -73,6 +73,30 @@ PdfKit.load({
 PdfKit.unloadAll();
 ```
 
+### API Documentation
+
+#### Loading and Unloading
+
+* `PdfKit.load(options: LoadOptions): Promise<WebViewer | undefined>`: Loads and displays a PDF.
+* `PdfKit.unload(containerId: string): void`: Cleans up a loaded PDF.
+* `PdfKit.unloadAll(): void`: Unloads all PDF instances.
+
+#### Viewer Methods
+
+* Page navigation (`nextPage()`, `previousPage()`, `firstPage()`, `lastPage()`, `goToPage(pageNumber: number)`)
+* Zoom controls (`zoomIn()`, `zoomOut()`)
+* Search control (`search()`)
+* Download PDF (`downloadPdf()`)
+* Thumbnail visibility (`toogleThumbnailViewer()`)
+
+#### Annotation Methods
+
+* Add annotations (`addAnnotation(config: ShapeConfig)`)
+* Update annotations (`updateAnnotation(annotationId: string, updatedData: Partial<ShapeConfig>)`)
+* Delete annotations (`deleteAnnotation(annotationId: string)`)
+* Extract text (`getTextInsideRectangle(annotationId: string): Promise<string>`)
+* Export annotations (`exportShapes()`)
+
 ### Customizing Toolbar
 
 You can either customize the default toolbar or provide your own.
